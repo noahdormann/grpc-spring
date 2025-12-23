@@ -16,11 +16,11 @@
 
 package net.devh.boot.grpc.client.autoconfigure;
 
-import org.springframework.boot.actuate.autoconfigure.health.ConditionalOnEnabledHealthIndicator;
-import org.springframework.boot.actuate.health.Health;
-import org.springframework.boot.actuate.health.HealthIndicator;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.health.contributor.Health;
+import org.springframework.boot.health.contributor.HealthIndicator;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
@@ -37,7 +37,11 @@ import net.devh.boot.grpc.client.channelfactory.GrpcChannelFactory;
  */
 @Configuration(proxyBeanMethods = false)
 @AutoConfigureAfter(GrpcClientAutoConfiguration.class)
-@ConditionalOnEnabledHealthIndicator("grpcChannel")
+@ConditionalOnProperty(
+        prefix = "management.health.grpc-channel",
+        name = "enabled",
+        matchIfMissing = false
+)
 @ConditionalOnClass(name = "org.springframework.boot.actuate.health.HealthIndicator")
 public class GrpcClientHealthAutoConfiguration {
 
