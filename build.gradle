@@ -236,7 +236,7 @@ allprojects { project ->
             options.encoding = 'UTF-8'
             options.jFlags('-Dhttp.agent=gradle-javadoc') // Required for javadoc.io
             if (project.name != 'grpc-common-spring-boot') {
-                options.linksOffline('https://static.javadoc.io/net.devh/grpc-common-spring-boot/' + projectVersion, commonProject.buildDir.getPath() + '/docs/javadoc')
+                options.linksOffline('https://static.javadoc.io/com.avelios/grpc-common-spring-boot/' + projectVersion, commonProject.buildDir.getPath() + '/docs/javadoc')
             }
             options.links = [
                     javaAPIdoc,
@@ -256,7 +256,7 @@ allprojects { project ->
 
 apply from: './deploy.gradle'
 
-group = 'net.devh'
+group = 'com.avelios'
 version = projectVersion
 
 dependencies {

@@ -7,13 +7,13 @@ establishing a direct line of communication. Your feedback is highly appreciated
 # gRPC Spring Boot Starter
 
 [![Build master branch](https://github.com/grpc-ecosystem/grpc-spring/workflows/Build%20master%20branch/badge.svg)](https://github.com/grpc-ecosystem/grpc-spring/actions)
-[![Maven Central with version prefix filter](https://img.shields.io/maven-central/v/net.devh/grpc-spring-boot-starter.svg)](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22net.devh%22%20grpc)
+[![Maven Central with version prefix filter](https://img.shields.io/maven-central/v/com.avelios/grpc-spring-boot-starter.svg)](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.avelios%22%20grpc)
 [![License](https://img.shields.io/github/license/mashape/apistatus.svg)](LICENSE)
 [![Crowdin](https://badges.crowdin.net/grpc-spring-boot-starter/localized.svg)](https://crowdin.com/project/grpc-spring-boot-starter)
 
-[![Client-Javadoc](https://www.javadoc.io/badge/net.devh/grpc-client-spring-boot-starter.svg?label=Client-Javadoc)](https://www.javadoc.io/doc/net.devh/grpc-client-spring-boot-starter)
-[![Server-Javadoc](https://www.javadoc.io/badge/net.devh/grpc-server-spring-boot-starter.svg?label=Server-Javadoc)](https://www.javadoc.io/doc/net.devh/grpc-server-spring-boot-starter)
-[![Common-Javadoc](https://www.javadoc.io/badge/net.devh/grpc-common-spring-boot.svg?label=Common-Javadoc)](https://www.javadoc.io/doc/net.devh/grpc-common-spring-boot)
+[![Client-Javadoc](https://www.javadoc.io/badge/com.avelios/grpc-client-spring-boot-starter.svg?label=Client-Javadoc)](https://www.javadoc.io/doc/com.avelios/grpc-client-spring-boot-starter)
+[![Server-Javadoc](https://www.javadoc.io/badge/com.avelios/grpc-server-spring-boot-starter.svg?label=Server-Javadoc)](https://www.javadoc.io/doc/com.avelios/grpc-server-spring-boot-starter)
+[![Common-Javadoc](https://www.javadoc.io/badge/com.avelios/grpc-common-spring-boot.svg?label=Common-Javadoc)](https://www.javadoc.io/doc/com.avelios/grpc-common-spring-boot)
 
 README: [English](README.md) | [中文](README-zh-CN.md)
 
@@ -70,7 +70,7 @@ To add a dependency using Maven, use the following:
 
 ````xml
 <dependency>
-  <groupId>net.devh</groupId>
+  <groupId>com.avelios</groupId>
   <artifactId>grpc-spring-boot-starter</artifactId>
   <version>3.1.0.RELEASE</version>
 </dependency>
@@ -80,7 +80,7 @@ To add a dependency using Gradle:
 
 ````gradle
 dependencies {
-  implementation 'net.devh:grpc-spring-boot-starter:3.1.0.RELEASE'
+  implementation 'com.avelios:grpc-spring-boot-starter:3.1.0.RELEASE'
 }
 ````
 
@@ -90,7 +90,7 @@ To add a dependency using Maven, use the following:
 
 ````xml
 <dependency>
-  <groupId>net.devh</groupId>
+  <groupId>com.avelios</groupId>
   <artifactId>grpc-server-spring-boot-starter</artifactId>
   <version>3.1.0.RELEASE</version>
 </dependency>
@@ -100,7 +100,7 @@ To add a dependency using Gradle:
 
 ````gradle
 dependencies {
-  implementation 'net.devh:grpc-server-spring-boot-starter:3.1.0.RELEASE'
+  implementation 'com.avelios:grpc-server-spring-boot-starter:3.1.0.RELEASE'
 }
 ````
 
@@ -121,7 +121,7 @@ public class GrpcServerService extends GreeterGrpc.GreeterImplBase {
 ````
 
 By default, the grpc server will listen to port `9090`. These and other
-[settings](grpc-server-spring-boot-starter/src/main/java/net/devh/boot/grpc/server/config/GrpcServerProperties.java)
+[settings](grpc-server-spring-boot-starter/src/main/java/com/avelios/boot/grpc/server/config/GrpcServerProperties.java)
 can be changed via Spring's property mechanism. The server uses the `grpc.server.` prefix.
 
 Refer to our [documentation](https://yidongnan.github.io/grpc-spring-boot-starter/) for more details.
@@ -132,7 +132,7 @@ To add a dependency using Maven, use the following:
 
 ````xml
 <dependency>
-  <groupId>net.devh</groupId>
+  <groupId>com.avelios</groupId>
   <artifactId>grpc-client-spring-boot-starter</artifactId>
   <version>3.1.0.RELEASE</version>
 </dependency>
@@ -142,7 +142,7 @@ To add a dependency using Gradle:
 
 ````gradle
 dependencies {
-  compile 'net.devh:grpc-client-spring-boot-starter:3.1.0.RELEASE'
+  compile 'com.avelios:grpc-client-spring-boot-starter:3.1.0.RELEASE'
 }
 ````
 
@@ -170,7 +170,7 @@ You can customize the default url mapping via `NameResolver.Factory` beans. If y
 then the default uri will be guessed using the default scheme and the name (e.g.: `dns:/<name>`):
 
 These and other
-[settings](grpc-client-spring-boot-starter/src/main/java/net/devh/boot/grpc/client/config/GrpcChannelProperties.java)
+[settings](grpc-client-spring-boot-starter/src/main/java/com/avelios/boot/grpc/client/config/GrpcChannelProperties.java)
 can be changed via Spring's property mechanism. The clients use the `grpc.client.(serverName).` prefix.
 
 Refer to our [documentation](https://yidongnan.github.io/grpc-spring-boot-starter/) for more details.
@@ -193,7 +193,7 @@ You can use it with Maven like this:
 
 <!-- For both -->
 <dependency>
-    <groupId>net.devh</groupId>
+    <groupId>com.avelios</groupId>
     <artifactId>grpc-spring-boot-starter</artifactId>
     <version>...</version>
     <exclusions>
@@ -205,7 +205,7 @@ You can use it with Maven like this:
 </dependency>
 <!-- For the server (only) -->
 <dependency>
-    <groupId>net.devh</groupId>
+    <groupId>com.avelios</groupId>
     <artifactId>grpc-server-spring-boot-starter</artifactId>
     <version>...</version>
     <exclusions>
@@ -217,7 +217,7 @@ You can use it with Maven like this:
 </dependency>
 <!-- For the client (only) -->
 <dependency>
-    <groupId>net.devh</groupId>
+    <groupId>com.avelios</groupId>
     <artifactId>grpc-client-spring-boot-starter</artifactId>
     <version>...</version>
     <exclusions>
@@ -234,9 +234,9 @@ and like this when using Gradle:
 ````groovy
 implementation "io.grpc:grpc-netty:${grpcVersion}"
 
-implementation 'net.devh:grpc-spring-boot-starter:...' exclude group: 'io.grpc', module: 'grpc-netty-shaded' // For both
-implementation 'net.devh:grpc-client-spring-boot-starter:...' exclude group: 'io.grpc', module: 'grpc-netty-shaded' // For the client (only)
-implementation 'net.devh:grpc-server-spring-boot-starter:...' exclude group: 'io.grpc', module: 'grpc-netty-shaded' // For the server (only)
+implementation 'com.avelios:grpc-spring-boot-starter:...' exclude group: 'io.grpc', module: 'grpc-netty-shaded' // For both
+implementation 'com.avelios:grpc-client-spring-boot-starter:...' exclude group: 'io.grpc', module: 'grpc-netty-shaded' // For the client (only)
+implementation 'com.avelios:grpc-server-spring-boot-starter:...' exclude group: 'io.grpc', module: 'grpc-netty-shaded' // For the server (only)
 ````
 
 ## Example-Projects

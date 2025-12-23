@@ -136,8 +136,8 @@ MetricCollectingClientInterceptor metricCollectingClientInterceptor(MeterRegistr
 
 ````properties
 spring.autoconfigure.exclude=\
-net.devh.boot.grpc.client.autoconfigure.GrpcClientMetricAutoConfiguration,\
-net.devh.boot.grpc.server.autoconfigure.GrpcServerMetricAutoConfiguration
+autoconfigure.com.avelios.boot.grpc.client.GrpcClientMetricAutoConfiguration,\
+autoconfigure.com.avelios.boot.grpc.server.GrpcServerMetricAutoConfiguration
 ````
 
 ----------

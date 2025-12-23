@@ -24,7 +24,7 @@ dependencies {
 		}
 	}
 
-    implementation project(':grpc-client-spring-boot-starter') // Replace with actual dependency "net.devh:grpc-client-spring-boot-starter:${springBootGrpcVersion}"
+    implementation project(':grpc-client-spring-boot-starter') // Replace with actual dependency "com.avelios:grpc-client-spring-boot-starter:${springBootGrpcVersion}"
     implementation project(':examples:grpc-lib') // Replace with your grpc interface spec
 
 	// For demonstration only
