@@ -27,6 +27,8 @@ import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLException;
 import javax.net.ssl.TrustManagerFactory;
 
+import io.netty.channel.MultiThreadIoEventLoopGroup;
+import io.netty.channel.epoll.EpollIoHandler;
 import org.springframework.core.io.Resource;
 
 import io.grpc.netty.GrpcSslContexts;
@@ -85,7 +87,7 @@ public class NettyChannelFactory extends AbstractChannelFactory<NettyChannelBuil
             final String path = GrpcUtils.extractDomainSocketAddressPath(address.toString());
             return NettyChannelBuilder.forAddress(new DomainSocketAddress(path))
                     .channelType(EpollDomainSocketChannel.class)
-                    .eventLoopGroup(new EpollEventLoopGroup());
+                    .eventLoopGroup(new MultiThreadIoEventLoopGroup(EpollIoHandler.newFactory()));
         } else {
             return NettyChannelBuilder.forTarget(address.toString())
                     .defaultLoadBalancingPolicy(properties.getDefaultLoadBalancingPolicy());
