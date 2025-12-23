@@ -1,7 +1,7 @@
-net.devh.boot.grpc.client.autoconfigure.GrpcClientAutoConfiguration
-net.devh.boot.grpc.client.autoconfigure.GrpcClientMetricAutoConfiguration
-net.devh.boot.grpc.client.autoconfigure.GrpcClientHealthAutoConfiguration
-net.devh.boot.grpc.client.autoconfigure.GrpcClientMicrometerTraceAutoConfiguration
-net.devh.boot.grpc.client.autoconfigure.GrpcClientSecurityAutoConfiguration
-net.devh.boot.grpc.client.autoconfigure.GrpcDiscoveryClientAutoConfiguration
-net.devh.boot.grpc.client.autoconfigure.GrpcClientDefaultRequestTimeoutAutoConfiguration
+com.avelios.boot.grpc.client.autoconfigure.GrpcClientAutoConfiguration
+com.avelios.boot.grpc.client.autoconfigure.GrpcClientMetricAutoConfiguration
+com.avelios.boot.grpc.client.autoconfigure.GrpcClientHealthAutoConfiguration
+com.avelios.boot.grpc.client.autoconfigure.GrpcClientMicrometerTraceAutoConfiguration
+com.avelios.boot.grpc.client.autoconfigure.GrpcClientSecurityAutoConfiguration
+com.avelios.boot.grpc.client.autoconfigure.GrpcDiscoveryClientAutoConfiguration
+com.avelios.boot.grpc.client.autoconfigure.GrpcClientDefaultRequestTimeoutAutoConfiguration

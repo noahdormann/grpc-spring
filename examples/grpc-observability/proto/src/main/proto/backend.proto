@@ -15,9 +15,9 @@
 
 syntax = "proto3";
 
-package net.devh.boot.grpc.examples.observability.proto;
+package com.avelios.boot.grpc.examples.observability.proto;
 
-option java_package = "net.devh.boot.grpc.examples.observability.proto";
+option java_package = "com.avelios.boot.grpc.examples.observability.proto";
 option java_outer_classname = "ExampleServiceProto";
 option java_multiple_files = true;
 

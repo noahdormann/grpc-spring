@@ -4,7 +4,7 @@ plugins {
 
 apply from: '../deploy.gradle'
 
-group = 'net.devh'
+group = 'com.avelios'
 version = projectVersion
 
 compileJava.dependsOn(processResources)

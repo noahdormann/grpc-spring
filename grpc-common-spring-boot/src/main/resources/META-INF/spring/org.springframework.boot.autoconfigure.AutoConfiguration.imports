@@ -1,1 +1,1 @@
-net.devh.boot.grpc.common.autoconfigure.GrpcCommonCodecAutoConfiguration
+com.avelios.boot.grpc.common.autoconfigure.GrpcCommonCodecAutoConfiguration

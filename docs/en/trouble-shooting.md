@@ -87,7 +87,7 @@ io.grpc.StatusRuntimeException: UNAVAILABLE: io exception
     at io.grpc.stub.ClientCalls.toStatusRuntimeException(ClientCalls.java:235)
     at io.grpc.stub.ClientCalls.getUnchecked(ClientCalls.java:216)
     at io.grpc.stub.ClientCalls.blockingUnaryCall(ClientCalls.java:141)
-    at net.devh.boot.grpc.examples.lib.SimpleGrpc$SimpleBlockingStub.sayHello(SimpleGrpc.java:178)
+    at com.avelios.boot.grpc.examples.lib.SimpleGrpc$SimpleBlockingStub.sayHello(SimpleGrpc.java:178)
     [...]
 Caused by: io.grpc.netty.shaded.io.netty.handler.ssl.NotSslRecordException: not an SSL/TLS record: 00001204000000000000037fffffff000400100000000600002000000004080000000000000f0001
     at io.grpc.netty.shaded.io.netty.handler.ssl.SslHandler.decodeJdkCompatible(SslHandler.java:1204)
@@ -186,8 +186,8 @@ Caused by: java.lang.IllegalStateException: Could not find TLS ALPN provider; no
 ````txt
 [...]
 Caused by: java.lang.IllegalStateException: Failed to create channel: <name>
-    at net.devh.boot.grpc.client.inject.GrpcClientBeanPostProcessor.processInjectionPoint(GrpcClientBeanPostProcessor.java:118) ~[grpc-client-spring-boot-starter-2.4.0.RELEASE.jar:2.4.0.RELEASE]
-    at net.devh.boot.grpc.client.inject.GrpcClientBeanPostProcessor.postProcessBeforeInitialization(GrpcClientBeanPostProcessor.java:77)
+    at inject.com.avelios.boot.grpc.client.GrpcClientBeanPostProcessor.processInjectionPoint(GrpcClientBeanPostProcessor.java:118) ~[grpc-client-spring-boot-starter-2.4.0.RELEASE.jar:2.4.0.RELEASE]
+    at inject.com.avelios.boot.grpc.client.GrpcClientBeanPostProcessor.postProcessBeforeInitialization(GrpcClientBeanPostProcessor.java:77)
     [...]
 Caused by: java.lang.IllegalStateException: Could not find TLS ALPN provider; no working netty-tcnative, Conscrypt, or Jetty NPN/ALPN available
     at io.grpc.netty.GrpcSslContexts.defaultSslProvider(GrpcSslContexts.java:258) ~[grpc-netty-1.21.0.jar:1.21.0]
@@ -283,14 +283,14 @@ grpc.client.__name__.security.trustCertCollection=file:certificates/trusted-serv
 
 ````txt
 Caused by: java.lang.IllegalStateException: Failed to start the grpc server
-    at net.devh.boot.grpc.server.serverfactory.GrpcServerLifecycle.start(GrpcServerLifecycle.java:51) ~[grpc-server-spring-boot-starter-2.4.0.RELEASE.jar:2.4.0.RELEASE]
+    at serverfactory.com.avelios.boot.grpc.server.GrpcServerLifecycle.start(GrpcServerLifecycle.java:51) ~[grpc-server-spring-boot-starter-2.4.0.RELEASE.jar:2.4.0.RELEASE]
     [...]
 Caused by: java.io.IOException: Failed to bind
     at io.grpc.netty.shaded.io.grpc.netty.NettyServer.start(NettyServer.java:246) ~[grpc-netty-shaded-1.21.0.jar:1.21.0]
     at io.grpc.internal.ServerImpl.start(ServerImpl.java:177) ~[grpc-core-1.21.0.jar:1.21.0]
     at io.grpc.internal.ServerImpl.start(ServerImpl.java:85) ~[grpc-core-1.21.0.jar:1.21.0]
-    at net.devh.boot.grpc.server.serverfactory.GrpcServerLifecycle.createAndStartGrpcServer(GrpcServerLifecycle.java:90) ~[grpc-server-spring-boot-starter-2.4.0.RELEASE.jar:2.4.0.RELEASE]
-    at net.devh.boot.grpc.server.serverfactory.GrpcServerLifecycle.start(GrpcServerLifecycle.java:49) ~[grpc-server-spring-boot-starter-2.4.0.RELEASE.jar:2.4.0.RELEASE]
+    at serverfactory.com.avelios.boot.grpc.server.GrpcServerLifecycle.createAndStartGrpcServer(GrpcServerLifecycle.java:90) ~[grpc-server-spring-boot-starter-2.4.0.RELEASE.jar:2.4.0.RELEASE]
+    at serverfactory.com.avelios.boot.grpc.server.GrpcServerLifecycle.start(GrpcServerLifecycle.java:49) ~[grpc-server-spring-boot-starter-2.4.0.RELEASE.jar:2.4.0.RELEASE]
     ... 13 common frames omitted
 Caused by: java.net.BindException: Address already in use: bind
 ````
@@ -340,7 +340,7 @@ external server.
 - Search for invocations of `ManagedChannelBuilder#forTarget(String)` or `NettyChannelBuilder#forTarget(String)`
   (or similar methods) and make sure they use the `dns` scheme.
 - Disable the service discovery for grpc services:
-  `spring.autoconfigure.exclude=net.devh.boot.grpc.client.autoconfigure.GrpcDiscoveryClientAutoConfiguration`
+  `spring.autoconfigure.exclude=autoconfigure.com.avelios.boot.grpc.client.GrpcDiscoveryClientAutoConfiguration`
 - or create a custom `NameResolverRegistry` bean
 
 See also [client target configuration](client/configuration.md#choosing-the-target).

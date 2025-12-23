@@ -4,7 +4,7 @@ plugins {
     id "org.jetbrains.kotlin.jvm"
 }
 
-group = 'net.devh'
+group = 'com.avelios'
 version = projectVersion
 
 eclipse {
@@ -65,12 +65,6 @@ dependencies {
     implementation project(':grpc-common-spring-boot')
     implementation project(':grpc-server-spring-boot-starter') // exclude group: 'io.grpc', module: 'grpc-netty-shaded'
     implementation project(':grpc-client-spring-boot-starter') // exclude group: 'io.grpc', module: 'grpc-netty-shaded'
-    if (JavaVersion.current().isJava9Compatible()) {
-        // Workaround for @javax.annotation.Generated
-        // see: https://github.com/grpc/grpc-java/issues/3633
-        testCompileOnly 'org.apache.tomcat:annotations-api:6.0.53'
-        annotationProcessor "jakarta.annotation:jakarta.annotation-api"
-    }
     testImplementation 'io.grpc:grpc-testing'
     testImplementation('org.springframework.boot:spring-boot-starter-test')
 

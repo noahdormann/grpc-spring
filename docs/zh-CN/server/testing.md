@@ -33,7 +33,7 @@
 
 - [Testing Spring](https://docs.spring.io/spring/docs/current/spring-framework-reference/testing.html)
 - [Testing with JUnit](https://junit.org/junit5/docs/current/user-guide/#writing-tests)
-- [grpc-spring-boot-starter's Tests](https://github.com/grpc-ecosystem/grpc-spring/tree/master/tests/src/test/java/net/devh/boot/grpc/test)
+- [grpc-spring-boot-starter's Tests](https://github.com/grpc-ecosystem/grpc-spring/tree/master/tests/src/test/java/com/avelios/boot/grpc/test)
 
 通常有三种方法来测试您的 grpc 服务：
 
@@ -293,17 +293,17 @@ public class MyServiceIntegrationTestConfiguration {
 ````bash
 $ # First scan the server for available services
 $ grpcurl --plaintext localhost:9090 list
-net.devh.boot.grpc.example.MyService
+com.avelios.boot.grpc.example.MyService
 $ # Then list the methods available for that call
-$ grpcurl --plaintext localhost:9090 list net.devh.boot.grpc.example.MyService
-net.devh.boot.grpc.example.MyService.SayHello
+$ grpcurl --plaintext localhost:9090 list com.avelios.boot.grpc.example.MyService
+com.avelios.boot.grpc.example.MyService.SayHello
 $ # Lets check the request and response types
-$ grpcurl --plaintext localhost:9090 describe net.devh.boot.grpc.example.MyService/SayHello
-net.devh.boot.grpc.example.MyService.SayHello is a method:
+$ grpcurl --plaintext localhost:9090 describe com.avelios.boot.grpc.example.MyService/SayHello
+com.avelios.boot.grpc.example.MyService.SayHello is a method:
 rpc SayHello ( .HelloRequest ) returns ( .HelloReply );
 $ # Now we only have query for the request body structure
-$ grpcurl --plaintext localhost:9090 describe net.devh.boot.grpc.example.HelloRequest
-net.devh.boot.grpc.example.HelloRequest is a message:
+$ grpcurl --plaintext localhost:9090 describe com.avelios.boot.grpc.example.HelloRequest
+com.avelios.boot.grpc.example.HelloRequest is a message:
 message HelloRequest {
   string name = 1;
 }
@@ -311,20 +311,20 @@ message HelloRequest {
 
 > 注意： `gRPCurl` 支持 `.` 和 `/` 作为服务名称和方法名称之间的分隔符：
 >
-> - `net.devh.boot.grpc.example.MyService.SayHello`
-> - `net.devh.boot.grpc.example.MyService/SayHello`
+> - `com.avelios.boot.grpc.example.MyService.SayHello`
+> - `com.avelios.boot.grpc.example.MyService/SayHello`
 >
 > 我们推荐第二种方式，因为它跟 grpc 的内部全方法名称匹配，并且方法名称在调用中更容易识别到。
 
 ````bash
 $ # Finally we can call the actual method
-$ grpcurl --plaintext localhost:9090 net.devh.boot.grpc.example.MyService/SayHello
+$ grpcurl --plaintext localhost:9090 com.avelios.boot.grpc.example.MyService/SayHello
 {
   "message": "Hello ==> ",
   "counter": 1337
 }
 $ # Or call it with a populated request body
-$ grpcurl --plaintext -d '{"name": "Test"}' localhost:9090 net.devh.boot.grpc.example.MyService/SayHello
+$ grpcurl --plaintext -d '{"name": "Test"}' localhost:9090 com.avelios.boot.grpc.example.MyService/SayHello
 {
   "message": "Hello ==> Test",
   "counter": 1337
@@ -335,7 +335,7 @@ $ grpcurl --plaintext -d '{"name": "Test"}' localhost:9090 net.devh.boot.grpc.ex
 >
 > ````cmd
 >
-> > grpcurl --plaintext -d "{\"name\": \"Test\"}" localhost:9090 net.devh.boot.grpc.example.MyService/sayHello
+> > grpcurl --plaintext -d "{\"name\": \"Test\"}" localhost:9090 com.avelios.boot.grpc.example.MyService/sayHello
     {
       "message": "Hello ==> Test",
       "counter": 1337

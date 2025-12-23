@@ -179,7 +179,7 @@ idea {
 ````xml
     <dependencies>
         <dependency>
-            <groupId>net.devh</groupId>
+            <groupId>com.avelios</groupId>
             <artifactId>grpc-server-spring-boot-starter</artifactId>
         </dependency>
 
@@ -206,7 +206,7 @@ apply plugin: 'org.springframework.boot'
 
 dependencies {
     compile('org.springframework.boot:spring-boot-starter')
-    compile('net.devh:grpc-server-spring-boot-starter')
+    compile('com.avelios:grpc-server-spring-boot-starter')
     compile('my-example:my-grpc-interface')
 }
 
@@ -231,10 +231,10 @@ buildscript {
 ````proto
 syntax = "proto3";
 
-package net.devh.boot.grpc.example;
+package com.avelios.boot.grpc.example;
 
 option java_multiple_files = true;
-option java_package = "net.devh.boot.grpc.examples.lib";
+option java_package = "com.avelios.boot.grpc.examples.lib";
 option java_outer_classname = "HelloWorldProto";
 
 // The greeting service definition.
@@ -282,7 +282,7 @@ import example.MyServiceGrpc;
 
 import io.grpc.stub.StreamObserver;
 
-import net.devh.boot.grpc.server.service.GrpcService;
+import service.com.avelios.boot.grpc.server.GrpcService;
 
 @GrpcService
 public class MyServiceImpl extends MyServiceGrpc.MyServiceImplBase {
@@ -309,11 +309,11 @@ public class MyServiceImpl extends MyServiceGrpc.MyServiceImplBase {
 
 ````sh
 grpcurl --plaintext localhost:9090 list
-grpcurl --plaintext localhost:9090 list net.devh.boot.grpc.example.MyService
+grpcurl --plaintext localhost:9090 list com.avelios.boot.grpc.example.MyService
 # Linux (Static content)
-grpcurl --plaintext -d '{"name": "test"}' localhost:9090 net.devh.boot.grpc.example.MyService/sayHello
+grpcurl --plaintext -d '{"name": "test"}' localhost:9090 com.avelios.boot.grpc.example.MyService/sayHello
 # Windows or Linux (dynamic content)
-grpcurl --plaintext -d "{\"name\": \"test\"}" localhost:9090 net.devh.boot.grpc.example.MyService/sayHello
+grpcurl --plaintext -d "{\"name\": \"test\"}" localhost:9090 com.avelios.boot.grpc.example.MyService/sayHello
 ````
 
 `gRPCurl` 的示例命令输出以及其他信息请参考此 [文档](testing.md#grpcurl) 。
