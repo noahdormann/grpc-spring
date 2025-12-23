@@ -30,8 +30,6 @@ import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 
-import com.google.common.collect.ImmutableSet;
-
 import io.grpc.Grpc;
 import io.grpc.ServerCall;
 import io.grpc.inprocess.InProcessSocketAddress;

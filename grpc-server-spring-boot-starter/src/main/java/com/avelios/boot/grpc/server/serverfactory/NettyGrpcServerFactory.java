@@ -36,7 +36,6 @@ import com.avelios.boot.grpc.common.util.GrpcUtils;
 import com.avelios.boot.grpc.server.config.ClientAuth;
 import com.avelios.boot.grpc.server.config.GrpcServerProperties;
 import com.avelios.boot.grpc.server.config.GrpcServerProperties.Security;
-import com.google.common.net.InetAddresses;
 
 import io.grpc.netty.GrpcSslContexts;
 import io.grpc.netty.NettyServerBuilder;
@@ -76,7 +75,7 @@ public class NettyGrpcServerFactory extends AbstractGrpcServerFactory<NettyServe
         } else if (ANY_IP_ADDRESS.equals(address)) {
             return NettyServerBuilder.forPort(port);
         } else {
-            return NettyServerBuilder.forAddress(new InetSocketAddress(InetAddresses.forString(address), port));
+            return NettyServerBuilder.forAddress(new InetSocketAddress(address, port));
         }
     }
 

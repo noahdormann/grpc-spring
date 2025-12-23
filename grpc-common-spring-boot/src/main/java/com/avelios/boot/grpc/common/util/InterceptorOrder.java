@@ -17,6 +17,7 @@
 package com.avelios.boot.grpc.common.util;
 
 import java.util.Comparator;
+import java.util.IdentityHashMap;
 import java.util.Map;
 
 import org.springframework.context.ApplicationContext;
@@ -24,8 +25,6 @@ import org.springframework.core.OrderComparator;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 import org.springframework.core.annotation.Order;
-
-import com.google.common.collect.HashBiMap;
 
 /**
  * A utility class with constants that can be used to configure the order of interceptors.
@@ -77,7 +76,11 @@ public final class InterceptorOrder {
      */
     public static Comparator<Object> beanFactoryAwareOrderComparator(final ApplicationContext context,
             final Class<?> beanType) {
-        final Map<?, String> beans = HashBiMap.create(context.getBeansOfType(beanType)).inverse();
+
+        final Map<Object, String> beans = new IdentityHashMap<>();
+        context.getBeansOfType(beanType)
+                .forEach((name, bean) -> beans.put(bean, name));
+
         return OrderComparator.INSTANCE.withSourceProvider(bean -> {
 
             // The AnnotationAwareOrderComparator does not have the "withSourceProvider" method

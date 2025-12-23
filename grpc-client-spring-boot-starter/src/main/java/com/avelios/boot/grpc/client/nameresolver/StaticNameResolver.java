@@ -19,11 +19,11 @@ package com.avelios.boot.grpc.client.nameresolver;
 import static java.util.Objects.requireNonNull;
 
 import java.util.Collection;
-
-import com.google.common.collect.ImmutableList;
+import java.util.List;
 
 import io.grpc.EquivalentAddressGroup;
 import io.grpc.NameResolver;
+import io.grpc.StatusOr;
 
 /**
  * A {@link NameResolver} that will always respond with a static set of target addresses.
@@ -40,7 +40,7 @@ public class StaticNameResolver extends NameResolver {
      * @param target The target address of the server to use.
      */
     public StaticNameResolver(final String authority, final EquivalentAddressGroup target) {
-        this(authority, ImmutableList.of(requireNonNull(target, "target")));
+        this(authority, List.of(requireNonNull(target, "target")));
     }
 
     /**
@@ -55,7 +55,7 @@ public class StaticNameResolver extends NameResolver {
             throw new IllegalArgumentException("Must have at least one target");
         }
         this.result = ResolutionResult.newBuilder()
-                .setAddresses(ImmutableList.copyOf(targets))
+                .setAddressesOrError(StatusOr.fromValue(List.copyOf(targets)))
                 .build();
     }
 

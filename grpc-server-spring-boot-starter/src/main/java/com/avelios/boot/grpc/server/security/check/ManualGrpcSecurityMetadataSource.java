@@ -16,7 +16,6 @@
 
 package com.avelios.boot.grpc.server.security.check;
 
-import static com.google.common.collect.ImmutableList.of;
 import static java.util.Objects.requireNonNull;
 
 import java.util.Collection;

@@ -21,8 +21,6 @@ import java.util.List;
 
 import org.springframework.beans.factory.DisposableBean;
 
-import com.google.common.collect.ImmutableList;
-
 import io.grpc.NameResolverProvider;
 import io.grpc.NameResolverRegistry;
 import lombok.extern.slf4j.Slf4j;
@@ -44,7 +42,7 @@ public class NameResolverRegistration implements DisposableBean {
      * @param providers The providers that should be managed.
      */
     public NameResolverRegistration(List<NameResolverProvider> providers) {
-        this.providers = providers == null ? ImmutableList.of() : ImmutableList.copyOf(providers);
+        this.providers = providers == null ? List.of() : List.copyOf(providers);
     }
 
     /**

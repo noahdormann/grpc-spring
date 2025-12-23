@@ -32,8 +32,6 @@ import javax.net.ssl.TrustManagerFactory;
 
 import org.springframework.core.io.Resource;
 
-import com.google.common.collect.ImmutableMap;
-
 /**
  * Helper class to create {@link KeyStore} related components.
  */
@@ -49,11 +47,9 @@ public final class KeyStoreUtils {
      * The fallback keystore format to use.
      */
     public static final String FORMAT_FALLBACK = KeyStore.getDefaultType();
-    private static final Map<String, String> FORMAT_MAPPING = ImmutableMap.<String, String>builder()
-            .put("jks", "JKS")
-            .put("p12", "PKCS12")
-            .put("pfx", "PKCS12")
-            .build();
+    private static final Map<String, String> FORMAT_MAPPING = Map.of("jks", "JKS",
+            "p12", "PKCS12",
+            "pfx", "PKCS12");
 
     /**
      * Detects the keystore format from the given keystore file name.

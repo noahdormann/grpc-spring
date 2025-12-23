@@ -19,6 +19,7 @@ package com.avelios.boot.grpc.server.serverfactory;
 import static java.util.Objects.requireNonNull;
 
 import java.util.LinkedHashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
@@ -26,7 +27,6 @@ import org.springframework.util.unit.DataSize;
 
 import com.avelios.boot.grpc.server.config.GrpcServerProperties;
 import com.avelios.boot.grpc.server.service.GrpcServiceDefinition;
-import com.google.common.collect.Lists;
 
 import io.grpc.Server;
 import io.grpc.ServerBuilder;
@@ -43,7 +43,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public abstract class AbstractGrpcServerFactory<T extends ServerBuilder<T>> implements GrpcServerFactory {
 
-    private final List<GrpcServiceDefinition> serviceList = Lists.newLinkedList();
+    private final List<GrpcServiceDefinition> serviceList = new LinkedList<>();
 
     protected final GrpcServerProperties properties;
     protected final List<GrpcServerConfigurer> serverConfigurers;

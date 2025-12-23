@@ -16,12 +16,11 @@
 
 package com.avelios.boot.grpc.client.interceptor;
 
-import static com.google.common.collect.Maps.transformValues;
 import static java.util.Objects.requireNonNull;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
+import java.util.stream.Collectors;
 
 import org.springframework.context.ApplicationContext;
 
@@ -55,17 +54,22 @@ public class AnnotationGlobalClientInterceptorConfigurer implements GlobalClient
      * @return A map containing the global interceptor beans.
      */
     protected Map<String, ClientInterceptor> getClientInterceptorBeans() {
-        return transformValues(this.applicationContext.getBeansWithAnnotation(GrpcGlobalClientInterceptor.class),
-                ClientInterceptor.class::cast);
+        return this.applicationContext
+                .getBeansWithAnnotation(GrpcGlobalClientInterceptor.class)
+                .entrySet()
+                .stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        e -> (ClientInterceptor) e.getValue()
+                ));
     }
 
     @Override
     public void configureClientInterceptors(final List<ClientInterceptor> interceptors) {
-        for (final Entry<String, ClientInterceptor> entry : getClientInterceptorBeans().entrySet()) {
-            final ClientInterceptor interceptor = entry.getValue();
-            log.debug("Registering GlobalClientInterceptor: {} ({})", entry.getKey(), interceptor);
+        getClientInterceptorBeans().forEach((beanName, interceptor) -> {
+            log.debug("Registering GlobalClientInterceptor: {} ({})", beanName, interceptor);
             interceptors.add(interceptor);
-        }
+        });
     }
 
 }

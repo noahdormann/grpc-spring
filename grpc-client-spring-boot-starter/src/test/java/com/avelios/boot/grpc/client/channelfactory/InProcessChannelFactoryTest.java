@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.IOException;
 import java.time.Duration;
+import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,7 +34,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.avelios.boot.grpc.client.config.GrpcChannelProperties;
 import com.avelios.boot.grpc.client.config.GrpcChannelsProperties;
 import com.avelios.boot.grpc.client.interceptor.GlobalClientInterceptorRegistry;
-import com.google.common.collect.ImmutableList;
 
 import io.grpc.ConnectivityState;
 import io.grpc.ManagedChannel;
@@ -78,7 +78,7 @@ class InProcessChannelFactoryTest {
     @Test
     void checkIdleStateWithoutTimeout() {
         InProcessChannelFactory factory = createFactory();
-        Mockito.doReturn(ImmutableList.of())
+        Mockito.doReturn(List.of())
                 .when(registry)
                 .getClientInterceptors();
         Mockito.doReturn(Duration.ZERO)

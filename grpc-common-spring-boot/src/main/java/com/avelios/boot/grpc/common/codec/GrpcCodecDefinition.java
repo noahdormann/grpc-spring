@@ -17,8 +17,7 @@
 package com.avelios.boot.grpc.common.codec;
 
 import java.util.Collection;
-
-import com.google.common.collect.ImmutableList;
+import java.util.List;
 
 import io.grpc.Codec;
 import lombok.Getter;
@@ -48,10 +47,7 @@ public class GrpcCodecDefinition {
      * The default encodings used by gRPC.
      */
     public static final Collection<GrpcCodecDefinition> DEFAULT_DEFINITIONS =
-            ImmutableList.<GrpcCodecDefinition>builder()
-                    .add(GZIP_DEFINITION)
-                    .add(IDENTITY_DEFINITION)
-                    .build();
+            List.of(GZIP_DEFINITION, IDENTITY_DEFINITION);
 
     private final Codec codec;
     private final boolean advertised;

@@ -25,8 +25,6 @@ import java.util.List;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.annotation.AnnotationAwareOrderComparator;
 
-import com.google.common.collect.ImmutableList;
-
 import io.grpc.Channel;
 import io.grpc.ClientInterceptor;
 import io.grpc.ClientInterceptors;
@@ -47,7 +45,7 @@ public class GlobalClientInterceptorRegistry {
 
     private final ApplicationContext applicationContext;
 
-    private ImmutableList<ClientInterceptor> sortedClientInterceptors;
+    private List<ClientInterceptor> sortedClientInterceptors;
 
     /**
      * Creates a new GlobalClientInterceptorRegistry.
@@ -64,9 +62,9 @@ public class GlobalClientInterceptorRegistry {
      *
      * @return The list of globally registered server interceptors.
      */
-    public ImmutableList<ClientInterceptor> getClientInterceptors() {
+    public List<ClientInterceptor> getClientInterceptors() {
         if (this.sortedClientInterceptors == null) {
-            this.sortedClientInterceptors = ImmutableList.copyOf(initClientInterceptors());
+            this.sortedClientInterceptors = List.copyOf(initClientInterceptors());
         }
         return this.sortedClientInterceptors;
     }

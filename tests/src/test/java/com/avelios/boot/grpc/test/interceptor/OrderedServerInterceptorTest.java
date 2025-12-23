@@ -18,6 +18,7 @@ package com.avelios.boot.grpc.test.interceptor;
 
 import java.util.List;
 
+import com.google.common.collect.Iterators;
 import org.junit.Assert;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +29,6 @@ import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 import com.avelios.boot.grpc.server.autoconfigure.GrpcServerAutoConfiguration;
 import com.avelios.boot.grpc.server.interceptor.GlobalServerInterceptorRegistry;
 import com.avelios.boot.grpc.test.config.OrderedServerInterceptorConfiguration;
-import com.google.common.collect.Iterators;
 
 import io.grpc.ServerInterceptor;
 

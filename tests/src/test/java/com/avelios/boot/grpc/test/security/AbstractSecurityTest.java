@@ -26,6 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiFunction;
+import java.util.concurrent.CompletableFuture;
 
 import org.junit.jupiter.api.TestFactory;
 import org.springframework.test.annotation.DirtiesContext;
@@ -37,7 +38,6 @@ import com.avelios.boot.grpc.test.proto.TestServiceGrpc.TestServiceFutureStub;
 import com.avelios.boot.grpc.test.proto.TestServiceGrpc.TestServiceStub;
 import com.avelios.boot.grpc.test.util.DynamicTestCollection;
 import com.avelios.boot.grpc.test.util.TriConsumer;
-import com.google.common.util.concurrent.ListenableFuture;
 import com.google.protobuf.Empty;
 
 import io.grpc.Status.Code;
@@ -221,7 +221,7 @@ abstract class AbstractSecurityTest {
             final TestServiceBlockingStub blockingStub,
             final BiFunction<TestServiceBlockingStub, Empty, SomeType> blockingcall,
             final TestServiceFutureStub futureStub,
-            final BiFunction<TestServiceFutureStub, Empty, ListenableFuture<SomeType>> futureCall) {
+            final BiFunction<TestServiceFutureStub, Empty, CompletableFuture<SomeType>> futureCall) {
 
         final StreamRecorder<SomeType> responseRecorder = StreamRecorder.create();
         serviceCall.accept(serviceStub, EMPTY, responseRecorder);
@@ -236,7 +236,7 @@ abstract class AbstractSecurityTest {
             final TestServiceBlockingStub blockingStub,
             final BiFunction<TestServiceBlockingStub, Empty, SomeType> blockingcall,
             final TestServiceFutureStub futureStub,
-            final BiFunction<TestServiceFutureStub, Empty, ListenableFuture<SomeType>> futureCall,
+            final BiFunction<TestServiceFutureStub, Empty, CompletableFuture<SomeType>> futureCall,
             final Code expectedCode) {
 
         final StreamRecorder<SomeType> responseRecorder = StreamRecorder.create();

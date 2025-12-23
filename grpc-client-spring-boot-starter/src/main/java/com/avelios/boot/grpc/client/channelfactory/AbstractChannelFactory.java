@@ -39,7 +39,6 @@ import com.avelios.boot.grpc.client.config.GrpcChannelProperties.Security;
 import com.avelios.boot.grpc.client.config.GrpcChannelsProperties;
 import com.avelios.boot.grpc.client.config.NegotiationType;
 import com.avelios.boot.grpc.client.interceptor.GlobalClientInterceptorRegistry;
-import com.google.common.collect.Lists;
 
 import io.grpc.Channel;
 import io.grpc.ClientInterceptor;
@@ -107,7 +106,7 @@ public abstract class AbstractChannelFactory<T extends ManagedChannelBuilder<T>>
             channel = this.channels.computeIfAbsent(name, this::newManagedChannel);
         }
         final List<ClientInterceptor> interceptors =
-                Lists.newArrayList(this.globalClientInterceptorRegistry.getClientInterceptors());
+                new ArrayList<>(this.globalClientInterceptorRegistry.getClientInterceptors());
         interceptors.addAll(customInterceptors);
         if (sortInterceptors) {
             this.globalClientInterceptorRegistry.sortInterceptors(interceptors);

@@ -20,11 +20,11 @@ import static com.avelios.boot.grpc.client.nameresolver.DiscoveryClientResolverF
 import static com.avelios.boot.grpc.client.nameresolver.DiscoveryClientResolverFactory.DISCOVERY_SERVICE_NAME_KEY;
 import static com.avelios.boot.grpc.common.util.GrpcUtils.CLOUD_DISCOVERY_METADATA_PORT;
 import static com.avelios.boot.grpc.common.util.GrpcUtils.CLOUD_DISCOVERY_METADATA_SERVICE_CONFIG;
-import static com.google.common.base.Preconditions.checkNotNull;
-import static com.google.common.base.Preconditions.checkState;
 import static java.util.Objects.requireNonNull;
+import static lombok.Lombok.checkNotNull;
 
 import java.net.InetSocketAddress;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executor;
@@ -35,16 +35,11 @@ import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.util.CollectionUtils;
 
-import com.google.common.collect.Lists;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 
-import io.grpc.Attributes;
+import io.grpc.*;
 import io.grpc.Attributes.Builder;
-import io.grpc.EquivalentAddressGroup;
-import io.grpc.NameResolver;
-import io.grpc.Status;
-import io.grpc.SynchronizationContext;
 import io.grpc.internal.SharedResourceHolder;
 import lombok.extern.slf4j.Slf4j;
 
@@ -77,7 +72,7 @@ public class DiscoveryClientNameResolver extends NameResolver {
     // Following fields must be accessed from syncContext
     private Executor executor;
     private boolean resolving;
-    private List<ServiceInstance> instanceList = Lists.newArrayList();
+    private List<ServiceInstance> instanceList = new ArrayList<>();
 
     /**
      * Creates a new DiscoveryClientNameResolver.
@@ -126,7 +121,9 @@ public class DiscoveryClientNameResolver extends NameResolver {
 
     @Override
     public void start(final Listener2 listener) {
-        checkState(!isActive(), "already started");
+        if (!isActive()) {
+            throw new IllegalStateException("already started");
+        }
         if (this.usingExecutorResource) {
             this.executor = SharedResourceHolder.get(this.executorResource);
         }
@@ -136,7 +133,9 @@ public class DiscoveryClientNameResolver extends NameResolver {
 
     @Override
     public void refresh() {
-        checkState(isActive(), "not started");
+        if (isActive()) {
+            throw new IllegalStateException("not started");
+        }
         resolve();
     }
 
@@ -298,7 +297,7 @@ public class DiscoveryClientNameResolver extends NameResolver {
         if (this.executor != null && this.usingExecutorResource) {
             this.executor = SharedResourceHolder.release(this.executorResource, this.executor);
         }
-        this.instanceList = Lists.newArrayList();
+        this.instanceList = new ArrayList<>();
         if (this.shutdownHook != null) {
             this.shutdownHook.accept(this);
         }
@@ -334,7 +333,7 @@ public class DiscoveryClientNameResolver extends NameResolver {
             } catch (final Exception e) {
                 this.savedListener.onError(Status.UNAVAILABLE.withCause(e)
                         .withDescription("Failed to update server list for " + getName()));
-                resultContainer.set(Lists.newArrayList());
+                resultContainer.set(new ArrayList<>());
             } finally {
                 DiscoveryClientNameResolver.this.syncContext.execute(() -> {
                     DiscoveryClientNameResolver.this.resolving = false;
@@ -358,7 +357,7 @@ public class DiscoveryClientNameResolver extends NameResolver {
             if (CollectionUtils.isEmpty(newInstanceList)) {
                 log.error("No servers found for {}", getName());
                 this.savedListener.onError(Status.UNAVAILABLE.withDescription("No servers found for " + getName()));
-                return Lists.newArrayList();
+                return new ArrayList<>();
             } else {
                 log.debug("Got {} candidate servers for {}", newInstanceList.size(), getName());
             }
@@ -372,7 +371,7 @@ public class DiscoveryClientNameResolver extends NameResolver {
             // Set new servers
             log.debug("Ready to update server list for {}", getName());
             this.savedListener.onResult(ResolutionResult.newBuilder()
-                    .setAddresses(toTargets(newInstanceList))
+                    .setAddressesOrError(StatusOr.fromValue(toTargets(newInstanceList)))
                     .setServiceConfig(resolveServiceConfig(newInstanceList))
                     .build());
             log.info("Done updating server list for {}", getName());
@@ -380,7 +379,7 @@ public class DiscoveryClientNameResolver extends NameResolver {
         }
 
         private List<EquivalentAddressGroup> toTargets(final List<ServiceInstance> newInstanceList) {
-            final List<EquivalentAddressGroup> targets = Lists.newArrayList();
+            final List<EquivalentAddressGroup> targets = new ArrayList<>();
             for (final ServiceInstance instance : newInstanceList) {
                 targets.add(toTarget(instance));
             }

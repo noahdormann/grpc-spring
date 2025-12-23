@@ -16,8 +16,6 @@
 
 package com.avelios.boot.grpc.server.metrics;
 
-import static com.google.common.base.Preconditions.checkNotNull;
-
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 import java.util.concurrent.atomic.AtomicLongFieldUpdater;
@@ -31,6 +29,8 @@ import io.grpc.ServerStreamTracer;
 import io.grpc.Status;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Tags;
+
+import static lombok.Lombok.checkNotNull;
 
 /**
  * Provides factories for {@link io.grpc.StreamTracer} that records metrics.

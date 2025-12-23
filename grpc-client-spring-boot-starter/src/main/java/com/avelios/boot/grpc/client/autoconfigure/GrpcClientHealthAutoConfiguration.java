@@ -16,6 +16,8 @@
 
 package com.avelios.boot.grpc.client.autoconfigure;
 
+import java.util.Map;
+
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -26,7 +28,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 
 import com.avelios.boot.grpc.client.channelfactory.GrpcChannelFactory;
-import com.google.common.collect.ImmutableMap;
 
 import io.grpc.ConnectivityState;
 
@@ -56,7 +57,7 @@ public class GrpcClientHealthAutoConfiguration {
     @Lazy
     public HealthIndicator grpcChannelHealthIndicator(final GrpcChannelFactory factory) {
         return () -> {
-            final ImmutableMap<String, ConnectivityState> states = ImmutableMap.copyOf(factory.getConnectivityState());
+            final Map<String, ConnectivityState> states = Map.copyOf(factory.getConnectivityState());
             final Health.Builder health;
             if (states.containsValue(ConnectivityState.TRANSIENT_FAILURE)) {
                 health = Health.outOfService();

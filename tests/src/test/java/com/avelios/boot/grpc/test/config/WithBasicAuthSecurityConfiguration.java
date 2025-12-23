@@ -21,6 +21,7 @@ import static com.avelios.boot.grpc.client.security.CallCredentialsHelper.basicA
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -40,7 +41,6 @@ import com.avelios.boot.grpc.client.security.CallCredentialsHelper;
 import com.avelios.boot.grpc.server.security.authentication.BasicGrpcAuthenticationReader;
 import com.avelios.boot.grpc.server.security.authentication.CompositeGrpcAuthenticationReader;
 import com.avelios.boot.grpc.server.security.authentication.GrpcAuthenticationReader;
-import com.google.common.collect.ImmutableMap;
 
 import io.grpc.CallCredentials;
 import lombok.extern.slf4j.Slf4j;
@@ -104,14 +104,12 @@ public class WithBasicAuthSecurityConfiguration {
 
     @Bean
     StubTransformer mappedCredentialsStubTransformer() {
-        return CallCredentialsHelper.mappedCredentialsStubTransformer(ImmutableMap.<String, CallCredentials>builder()
-                .put("test", testCallCredentials("client1"))
-                .put("test-secondary", testCallCredentials("client1"))
-                .put("noPerm", testCallCredentials("client2"))
-                .put("noPerm-secondary", testCallCredentials("client2"))
-                .put("unknownUser", testCallCredentials("unknownUser"))
-                // .put("noAuth", null)
-                .build());
+        return CallCredentialsHelper.mappedCredentialsStubTransformer(Map.of(
+                "test", testCallCredentials("client1"),
+                "test-secondary", testCallCredentials("client1"),
+                "noPerm", testCallCredentials("client2"),
+                "noPerm-secondary", testCallCredentials("client2"),
+                "unknownUser", testCallCredentials("unknownUser")));
     }
 
     private CallCredentials testCallCredentials(final String username) {

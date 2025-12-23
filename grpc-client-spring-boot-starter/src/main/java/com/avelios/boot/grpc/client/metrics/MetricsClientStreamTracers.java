@@ -16,8 +16,6 @@
 
 package com.avelios.boot.grpc.client.metrics;
 
-import static com.google.common.base.Preconditions.checkNotNull;
-
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
@@ -36,6 +34,8 @@ import io.grpc.Metadata;
 import io.grpc.Status;
 import io.grpc.Status.Code;
 import io.micrometer.core.instrument.Tags;
+
+import static lombok.Lombok.checkNotNull;
 
 /**
  * Provides factories for {@link io.grpc.StreamTracer} that records metrics.
@@ -72,7 +72,7 @@ final class MetricsClientStreamTracers {
         private final StreamInfo info;
         private final String fullMethodName;
         final AtomicBoolean inboundReceivedOrClosed = new AtomicBoolean();
-        final Stopwatch stopwatch;
+        final long start;
         Code statusCode;
         long attemptNanos;
 
@@ -84,7 +84,7 @@ final class MetricsClientStreamTracers {
             this.info = info;
             this.fullMethodName = fullMethodName;
             this.metricsClientMeters = metricsClientMeters;
-            this.stopwatch = tracers.stopwatchSupplier.get().start();
+            this.start = System.nanoTime();
         }
 
         @Override
@@ -107,8 +107,7 @@ final class MetricsClientStreamTracers {
 
         @Override
         public void streamClosed(Status status) {
-            stopwatch.stop();
-            attemptNanos = stopwatch.elapsed(TimeUnit.NANOSECONDS);
+            attemptNanos = System.nanoTime() - start;
             Deadline deadline = info.getCallOptions().getDeadline();
             statusCode = status.getCode();
             if (statusCode == Status.Code.CANCELLED && deadline != null) {

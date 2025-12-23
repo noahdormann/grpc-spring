@@ -16,24 +16,19 @@
 
 package com.avelios.boot.grpc.server.nameresolver;
 
-import static com.google.common.base.Preconditions.checkNotNull;
-import static com.google.common.base.Preconditions.checkState;
 import static java.util.Objects.requireNonNull;
+import static lombok.Lombok.checkNotNull;
 
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.net.UnknownHostException;
+import java.util.List;
 import java.util.concurrent.Executor;
 
 import com.avelios.boot.grpc.server.config.GrpcServerProperties;
-import com.google.common.collect.ImmutableList;
-import com.google.common.net.InetAddresses;
 
-import io.grpc.EquivalentAddressGroup;
-import io.grpc.NameResolver;
-import io.grpc.Status;
-import io.grpc.SynchronizationContext;
+import io.grpc.*;
 import io.grpc.internal.GrpcUtil;
 import io.grpc.internal.SharedResourceHolder;
 import lombok.extern.slf4j.Slf4j;
@@ -93,7 +88,9 @@ public class SelfNameResolver extends NameResolver {
 
     @Override
     public final void start(final Listener2 listener) {
-        checkState(this.listener == null, "already started");
+        if (listener != null) {
+            throw new IllegalStateException("already started");
+        }
         this.listener = checkNotNull(listener, "listener");
         if (this.usingExecutorResource) {
             this.executor = SharedResourceHolder.get(this.executorResource);
@@ -103,7 +100,9 @@ public class SelfNameResolver extends NameResolver {
 
     @Override
     public final void refresh() {
-        checkState(this.listener != null, "not started");
+        if (listener != null) {
+            throw new IllegalStateException("not started");
+        }
         resolve();
     }
 
@@ -131,7 +130,7 @@ public class SelfNameResolver extends NameResolver {
         if (GrpcServerProperties.ANY_IP_ADDRESS.equals(address)) {
             target = new InetSocketAddress(port);
         } else {
-            target = new InetSocketAddress(InetAddresses.forString(address), port);
+            target = new InetSocketAddress(address, port);
         }
         return target;
     }
@@ -169,8 +168,8 @@ public class SelfNameResolver extends NameResolver {
         public void run() {
             try {
                 this.savedListener.onResult(ResolutionResult.newBuilder()
-                        .setAddresses(ImmutableList.of(
-                                new EquivalentAddressGroup(getOwnAddress())))
+                        .setAddressesOrError(StatusOr.fromValue(List.of(
+                                new EquivalentAddressGroup(getOwnAddress()))))
                         .build());
             } catch (final Exception e) {
                 this.savedListener.onError(Status.UNAVAILABLE

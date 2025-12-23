@@ -16,6 +16,7 @@
 
 package com.avelios.boot.grpc.server.service;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -25,7 +26,6 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 
 import com.avelios.boot.grpc.server.interceptor.GlobalServerInterceptorRegistry;
-import com.google.common.collect.Lists;
 
 import io.grpc.BindableService;
 import io.grpc.ServerInterceptor;
@@ -53,7 +53,7 @@ public class AnnotationGrpcServiceDiscoverer implements ApplicationContextAware,
     public Collection<GrpcServiceDefinition> findGrpcServices() {
         Collection<String> beanNames =
                 Arrays.asList(this.applicationContext.getBeanNamesForAnnotation(GrpcService.class));
-        List<GrpcServiceDefinition> definitions = Lists.newArrayListWithCapacity(beanNames.size());
+        List<GrpcServiceDefinition> definitions = new ArrayList<>(beanNames.size());
         GlobalServerInterceptorRegistry globalServerInterceptorRegistry =
                 applicationContext.getBean(GlobalServerInterceptorRegistry.class);
         for (String beanName : beanNames) {
@@ -72,7 +72,7 @@ public class AnnotationGrpcServiceDiscoverer implements ApplicationContextAware,
     private ServerServiceDefinition bindInterceptors(final ServerServiceDefinition serviceDefinition,
             final GrpcService grpcServiceAnnotation,
             final GlobalServerInterceptorRegistry globalServerInterceptorRegistry) {
-        final List<ServerInterceptor> interceptors = Lists.newArrayList();
+        final List<ServerInterceptor> interceptors = new ArrayList<>();
         interceptors.addAll(globalServerInterceptorRegistry.getServerInterceptors());
         for (final Class<? extends ServerInterceptor> interceptorClass : grpcServiceAnnotation.interceptors()) {
             final ServerInterceptor serverInterceptor;

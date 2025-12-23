@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.BeanInstantiationException;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.InvalidPropertyException;
@@ -43,7 +44,6 @@ import com.avelios.boot.grpc.client.channelfactory.GrpcChannelFactory;
 import com.avelios.boot.grpc.client.nameresolver.NameResolverRegistration;
 import com.avelios.boot.grpc.client.stubfactory.FallbackStubFactory;
 import com.avelios.boot.grpc.client.stubfactory.StubFactory;
-import com.google.common.collect.Lists;
 
 import io.grpc.Channel;
 import io.grpc.ClientInterceptor;
@@ -117,7 +117,7 @@ public class GrpcClientBeanPostProcessor implements BeanPostProcessor {
     }
 
     @Override
-    public Object postProcessBeforeInitialization(final Object bean, final String beanName) throws BeansException {
+    public @Nullable Object postProcessBeforeInitialization(final Object bean, final String beanName) throws BeansException {
         Class<?> clazz = bean.getClass();
         do {
             processFields(clazz, bean);
@@ -269,7 +269,7 @@ public class GrpcClientBeanPostProcessor implements BeanPostProcessor {
      * @throws BeansException If the referenced interceptors weren't found or could not be created.
      */
     protected List<ClientInterceptor> interceptorsFromAnnotation(final GrpcClient annotation) throws BeansException {
-        final List<ClientInterceptor> list = Lists.newArrayList();
+        final List<ClientInterceptor> list = new ArrayList<>();
         for (final Class<? extends ClientInterceptor> interceptorClass : annotation.interceptors()) {
             final ClientInterceptor clientInterceptor;
             if (this.applicationContext.getBeanNamesForType(interceptorClass).length > 0) {

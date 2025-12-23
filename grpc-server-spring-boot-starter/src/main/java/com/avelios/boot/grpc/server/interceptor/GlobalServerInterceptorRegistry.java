@@ -25,7 +25,6 @@ import java.util.List;
 import org.springframework.context.ApplicationContext;
 
 import com.avelios.boot.grpc.common.util.InterceptorOrder;
-import com.google.common.collect.ImmutableList;
 
 import io.grpc.BindableService;
 import io.grpc.ServerInterceptor;
@@ -47,7 +46,7 @@ public class GlobalServerInterceptorRegistry {
 
     private final ApplicationContext applicationContext;
 
-    private ImmutableList<ServerInterceptor> sortedServerInterceptors;
+    private List<ServerInterceptor> sortedServerInterceptors;
 
     /**
      * Creates a new GlobalServerInterceptorRegistry.
@@ -64,9 +63,9 @@ public class GlobalServerInterceptorRegistry {
      *
      * @return The list of globally registered server interceptors.
      */
-    public ImmutableList<ServerInterceptor> getServerInterceptors() {
+    public List<ServerInterceptor> getServerInterceptors() {
         if (this.sortedServerInterceptors == null) {
-            this.sortedServerInterceptors = ImmutableList.copyOf(initServerInterceptors());
+            this.sortedServerInterceptors = List.copyOf(initServerInterceptors());
         }
         return this.sortedServerInterceptors;
     }

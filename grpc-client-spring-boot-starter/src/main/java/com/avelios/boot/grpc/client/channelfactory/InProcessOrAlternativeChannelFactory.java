@@ -19,11 +19,12 @@ package com.avelios.boot.grpc.client.channelfactory;
 import static java.util.Objects.requireNonNull;
 
 import java.net.URI;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import com.avelios.boot.grpc.client.config.GrpcChannelsProperties;
-import com.google.common.collect.ImmutableMap;
 
 import io.grpc.Channel;
 import io.grpc.ClientInterceptor;
@@ -87,10 +88,10 @@ public class InProcessOrAlternativeChannelFactory implements GrpcChannelFactory 
 
     @Override
     public Map<String, ConnectivityState> getConnectivityState() {
-        return ImmutableMap.<String, ConnectivityState>builder()
-                .putAll(inProcessChannelFactory.getConnectivityState())
-                .putAll(alternativeChannelFactory.getConnectivityState())
-                .build();
+        Map<String, ConnectivityState> result = new HashMap<>();
+        result.putAll(inProcessChannelFactory.getConnectivityState());
+        result.putAll(alternativeChannelFactory.getConnectivityState());
+        return Collections.unmodifiableMap(result);
     }
 
     @Override
